@@ -36,7 +36,20 @@ else
   fi
 fi
 
-# 2. Link Billing Account if provided
+# 2. Link Billing Account (auto-detect if omitted and exactly 1 open billing account exists)
+if [[ -z "${BILLING_ACCOUNT_ID:-}" || "${BILLING_ACCOUNT_ID}" == "XXXXXX-XXXXXX-XXXXXX" ]]; then
+  OPEN_ACCOUNTS="$(gcloud billing accounts list --filter="open=true" --format="value(name)" 2>/dev/null || true)"
+  ACC_COUNT="$(printf "%s\n" "${OPEN_ACCOUNTS}" | sed '/^$/d' | wc -l | tr -d ' ')"
+  if [[ "${ACC_COUNT}" == "1" ]]; then
+    BILLING_ACCOUNT_ID="$(printf "%s\n" "${OPEN_ACCOUNTS}" | sed '/^$/d' | head -n 1)"
+    save_config_var "BILLING_ACCOUNT_ID" "${BILLING_ACCOUNT_ID}"
+    echo "   💳 Auto-detected open billing account: ${BILLING_ACCOUNT_ID}"
+  elif [[ "${ACC_COUNT}" -gt 1 && "${CREATE_NEW_PROJECT:-true}" == "true" ]]; then
+    echo "   ⚠️  Multiple open billing accounts found; set BILLING_ACCOUNT_ID in deploy/config.env:"
+    printf "%s\n" "${OPEN_ACCOUNTS}" | sed 's/^/      - /'
+  fi
+fi
+
 if [[ -n "${BILLING_ACCOUNT_ID:-}" && "${BILLING_ACCOUNT_ID}" != "XXXXXX-XXXXXX-XXXXXX" ]]; then
   echo "   💳 Linking billing account ${BILLING_ACCOUNT_ID}..."
   gcloud billing projects link "${PROJECT_ID}" --billing-account="${BILLING_ACCOUNT_ID}" >/dev/null

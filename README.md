@@ -62,7 +62,8 @@ GECX_demo_webinar/
 ├── DEPLOYMENT.md                             # Modular deployment & cleanup reference
 ├── docs/
 │   ├── 01_ANTIGRAVITY_BUILDER_GUIDE.md       # Builder recreation guide + Antigravity prompt
-│   ├── 02_CUSTOMER_DEMO_PLAYBOOK.md          # Presenter talk track + GCP Console visual map
+│   ├── 02_DEMO_GUIDE.md                      # Step-by-step Stages 1-5 live demo guide
+│   ├── 03_TECHNICAL_ARCHITECTURE.md          # Deep dive into CES, Agent Assist & Insights
 │   └── screenshots/                          # Annotated UI previews
 ├── ces_bundle/
 │   └── cymbal_plant_store.zip                # Portable, project-agnostic CES Plant Store bundle
