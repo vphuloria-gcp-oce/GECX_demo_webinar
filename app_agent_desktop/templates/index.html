@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Center Desktop — Google Cloud Agent Assist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a73e8'/%3E%3Cpath d='M18 34v-4a14 14 0 0 1 28 0v4' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3Crect x='13' y='31' width='8' height='14' rx='4' fill='%23fff'/%3E%3Crect x='43' y='31' width='8' height='14' rx='4' fill='%23fff'/%3E%3Cpath d='M47 45c0 4-4 7-11 7h-4' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f3f4;
+      --surface: #ffffff;
+      --blue: #1a73e8;
+      --blue-dark: #174ea6;
+      --blue-soft: #e8f0fe;
+      --green: #137333;
+      --green-soft: #e6f4ea;
+      --amber: #b06000;
+      --amber-soft: #fef7e0;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #202124;
+      color: #fff;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .badge-g {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    header h1 { margin: 0; font-size: 17px; font-weight: 600; }
+    header small { display: block; font-size: 12px; color: #9aa0a6; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .workspace {
+      max-width: 1420px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 310px 1fr 405px;
+      gap: 16px;
+      flex: 1;
+    }
+    @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .panel-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8f9fa;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-body { padding: 16px; overflow-y: auto; flex: 1; }
+    .queue-banner {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pulse-waiting { background: #f1f3f4; color: var(--muted); }
+    .pulse-live { background: var(--green-soft); color: var(--green); }
+    .pulse-resolved { background: var(--blue-soft); color: var(--blue-dark); }
+
+    .kv-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+    .kv-box {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .pet-highlight {
+      background: #e6f4ea;
+      border-color: #a8dab5;
+      color: #0d652d;
+      font-weight: 500;
+    }
+    .leaf-evidence {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+
+    /* Center Transcript */
+    .chat-panel { height: calc(100vh - 110px); min-height: 560px; }
+    .transcript {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bubble {
+      max-width: 82%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .bubble.CUSTOMER { align-self: flex-start; background: #f1f3f4; border: 1px solid var(--border); }
+    .bubble.BOT { align-self: flex-end; background: #f3f8f4; border: 1px solid #c4decb; color: #1b4332; }
+    .bubble.HUMAN_AGENT { align-self: flex-end; background: var(--blue); color: #fff; }
+    .bubble.SYSTEM {
+      align-self: center;
+      max-width: 95%;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #f7d996;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .b-meta { font-size: 10.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; opacity: 0.8; }
+    .reply-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8f9fa;
+    }
+    .reply-bar textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+    }
+    .reply-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-resolve {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:disabled, .btn-resolve:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Right column: three Agent Assist widgets */
+    .assist-panel { height: calc(100vh - 110px); min-height: 560px; }
+    .assist-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .assist-stack .insights-box { flex-shrink: 0; margin-bottom: 0; }
+    .widget {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #c6dafc;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .widget-head {
+      padding: 8px 12px;
+      background: #f1f6fe;
+      border-bottom: 1px solid #dbe7fb;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .widget-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .widget-foot { padding: 8px 12px; border-top: 1px solid #e8eaed; background: #fafbfc; }
+    .src-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .src-live { background: var(--green-soft); color: var(--green); }
+    .src-fallback { background: var(--amber-soft); color: var(--amber); }
+    .kb-ask {
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .kb-ask span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--blue-dark);
+    }
+    .kb-source { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kb-article {
+      margin-top: 8px;
+      padding: 7px 9px;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .btn-insert {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-insert:hover { background: var(--blue-dark); }
+
+    /* Rendered Markdown (chat bubbles and widgets) */
+    .md { white-space: normal; }
+    .md p { margin: 0 0 8px; }
+    .md ul, .md ol { margin: 0 0 8px; padding-left: 18px; }
+    .md li { margin-bottom: 3px; }
+    .md > :last-child { margin-bottom: 0; }
+    .md .md-h { font-weight: 700; }
+    .md code { font-family: ui-monospace, monospace; font-size: 0.92em; background: rgba(0,0,0,0.07); padding: 1px 4px; border-radius: 4px; }
+    .md a { color: inherit; text-decoration: underline; }
+    .insights-box {
+      border: 2px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .insights-box a {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 8px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <span class="badge-g">🎧 Call Center</span>
+      <div>
+        <h1>Cymbal Customer Care — Specialist Desktop</h1>
+        <small>One-Brain Zero-Drop Handover &amp; Dynamic Google Cloud Agent Assist</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      {% if storefront_url %}
+      <a class="nav-btn" href="{{ storefront_url }}" target="_blank" rel="noopener">🌿 Open Plant Store Website</a>
+      {% endif %}
+      <a class="nav-btn" href="{{ insights_overview_url }}" target="_blank" rel="noopener">📊 Open CX Insights Dashboard ↗</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Column 1: Zero-Drop Customer CRM & Evidence -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>👤 Customer Context</span>
+        <span id="queuePill" class="pulse-badge pulse-waiting">Waiting</span>
+      </div>
+      <div class="panel-body" id="crmPanel"></div>
+    </section>
+
+    <!-- Column 2: Unified Zero-Drop Conversation Stream -->
+    <section class="panel chat-panel">
+      <div class="panel-header">
+        <span>💬 Unified Bot + Specialist Stream</span>
+        <span id="convIdLabel" style="font-size:11.5px;color:var(--muted);font-family:monospace;"></span>
+      </div>
+      <div class="transcript" id="transcriptBox"></div>
+      <div class="reply-bar">
+        <textarea id="agentInput" placeholder="Type specialist reply or click 'Insert Suggested Reply' on the right..."></textarea>
+        <div class="reply-actions">
+          <button id="resolveBtn" class="btn-resolve" onclick="completeToInsights()" disabled>
+            ✓ Resolve &amp; Send to CX Insights
+          </button>
+          <button id="replyBtn" class="btn-primary" onclick="sendReply()" disabled>
+            Send Specialist Reply
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 3: Dynamic Google Cloud Agent Assist -->
+    <section class="panel assist-panel">
+      <div class="panel-header">
+        <span>✨ Dynamic Agent Assist</span>
+        <button onclick="refreshSummary()" style="border:none;background:transparent;color:var(--blue);cursor:pointer;font-size:12px;font-weight:600;">↻ Refresh</button>
+      </div>
+      <div class="assist-stack" id="assistPanel"></div>
+    </section>
+  </div>
+
+  <script>
+    let state = {{ initial_state | tojson }};
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str || '';
+      return d.innerHTML;
+    }
+
+    // Minimal Markdown renderer. Input is HTML-escaped first, so only the tags below can be produced.
+    function mdInline(escaped) {
+      return escaped
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*(?!\*)/g, '$1<em>$2</em>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+
+    function renderMarkdown(text) {
+      const lines = escapeHtml(text || '').split(/\r?\n/);
+      let html = '';
+      let list = null;
+      let para = [];
+      const flushPara = () => { if (para.length) { html += '<p>' + para.join('<br>') + '</p>'; para = []; } };
+      const closeList = () => { if (list) { html += '</' + list + '>'; list = null; } };
+      const openList = (tag) => { flushPara(); if (list !== tag) { closeList(); html += '<' + tag + '>'; list = tag; } };
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        let m;
+        if (!line) { flushPara(); closeList(); continue; }
+        if ((m = line.match(/^#+\s+(.*)$/))) { flushPara(); closeList(); html += '<p class="md-h">' + mdInline(m[1]) + '</p>'; continue; }
+        if ((m = line.match(/^[-*•]\s+(.*)$/))) { openList('ul'); html += '<li>' + mdInline(m[1]) + '</li>'; continue; }
+        if ((m = line.match(/^\d+[.)]\s+(.*)$/))) { openList('ol'); html += '<li>' + mdInline(m[1]) + '</li>'; continue; }
+        closeList();
+        para.push(mdInline(line));
+      }
+      flushPara();
+      closeList();
+      return html;
+    }
+
+    function renderAll(s) {
+      state = s;
+      const pill = document.getElementById('queuePill');
+      const replyBtn = document.getElementById('replyBtn');
+      const resolveBtn = document.getElementById('resolveBtn');
+      document.getElementById('convIdLabel').textContent = s.session_id || '';
+
+      if (s.status === 'BOT_ACTIVE') {
+        pill.className = 'pulse-badge pulse-waiting';
+        pill.textContent = 'Bot Handling';
+        replyBtn.disabled = true;
+        resolveBtn.disabled = true;
+      } else if (s.status === 'ESCALATED') {
+        pill.className = 'pulse-badge pulse-live';
+        pill.textContent = '● Live Escalation';
+        replyBtn.disabled = false;
+        resolveBtn.disabled = false;
+      } else {
+        pill.className = 'pulse-badge pulse-resolved';
+        pill.textContent = 'Resolved';
+        replyBtn.disabled = true;
+        resolveBtn.disabled = true;
+      }
+
+      // 1. CRM Panel
+      const crm = document.getElementById('crmPanel');
+      if (s.status === 'BOT_ACTIVE' && (!s.messages || s.messages.length === 0)) {
+        crm.innerHTML = `<div class="queue-banner">Waiting for an incoming escalation from <strong>Cymbal Plant Store</strong>...<br><br>Customer profile, past orders, and attached photos flow here automatically with zero repetition.</div>`;
+      } else {
+        const p = s.customer_profile || {};
+        const orders = (p.recent_orders || []).map(o =>
+          `<div style="margin-bottom:6px;"><strong>#${escapeHtml(o.order_id)}</strong> — ${escapeHtml(o.item)} ($${Number(o.price_usd||0).toFixed(2)})</div>`
+        ).join('');
+        const photoBlock = s.attached_photo ? `
+          <div class="kv-label">Attached Multimodal Photo</div>
+          <img class="leaf-evidence" src="/assets/damaged_calathea_leaf.jpg" alt="Customer attached damaged Calathea leaf" />
+        ` : '';
+        crm.innerHTML = `
+          <div style="font-size:16px;font-weight:600;">${escapeHtml(p.name)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${escapeHtml(p.loyalty_tier)} • Since ${escapeHtml(p.member_since)}</div>
+          <div class="kv-label">Pet &amp; Environment Notes</div>
+          <div class="kv-box pet-highlight">🐾 ${escapeHtml(p.pet_safety_note)}<br><small>${escapeHtml(p.home_environment)}</small></div>
+          <div class="kv-label">Past Orders</div>
+          <div class="kv-box">${orders}</div>
+          ${photoBlock}
+        `;
+      }
+
+      // 2. Transcript
+      const tbox = document.getElementById('transcriptBox');
+      if (!s.messages || s.messages.length === 0) {
+        tbox.innerHTML = `<div class="queue-banner">No active handover yet. Start a conversation on the <strong>Plant Store Website</strong> to see live sync!</div>`;
+      } else {
+        tbox.innerHTML = s.messages.map(m => {
+          if (m.sender === 'SYSTEM') {
+            return `<div class="bubble SYSTEM">${escapeHtml(m.text)}</div>`;
+          }
+          const who = m.sender === 'CUSTOMER'
+            ? '👤 Customer (' + (s.customer_profile?.name || '') + ')'
+            : (m.sender === 'BOT'
+              ? '🤖 CymAI — AI Assistant (Prior Context)'
+              : '👨‍💼 John Doe — Cymbal Customer Care (Human Specialist)');
+          const img = m.has_image ? `<div style="font-size:11.5px;font-weight:600;margin-bottom:4px;">📷 [Attached Photo: Cold-Damaged Calathea Leaf]</div>` : '';
+          return `<div class="bubble ${m.sender}"><div class="b-meta">${escapeHtml(who)}</div>${img}<div class="md">${renderMarkdown(m.text)}</div></div>`;
+        }).join('');
+        tbox.scrollTop = tbox.scrollHeight;
+      }
+
+      // 3. Agent Assist: three widgets (summary so far, knowledge base context, suggested reply)
+      const ap = document.getElementById('assistPanel');
+      if (s.status === 'BOT_ACTIVE') {
+        ap.innerHTML = `<div class="queue-banner"><strong>CymAI</strong> is handling self-service (${(s.messages||[]).length} turns).<br><br>Agent Assist activates automatically the moment escalation occurs.</div>`;
+        return;
+      }
+
+      let html = '';
+      if (s.insights_result) {
+        html += `
+          <div class="insights-box">
+            <strong>✅ Exported to Google Cloud CX Insights!</strong>
+            <div style="margin-top:4px;">Conversation <code>${escapeHtml(s.insights_result.conversation_id)}</code> uploaded &amp; AI Sentiment/Summarization running.</div>
+            <a href="${escapeHtml(s.insights_result.ccai_console_url)}" target="_blank" rel="noopener">Open Conversation in CX Insights ↗</a>
+            <a href="${escapeHtml(s.insights_result.gcp_console_url)}" target="_blank" rel="noopener" style="background:#1a73e8;">Cloud Console View ↗</a>
+          </div>
+        `;
+      }
+
+      const panel = s.aa_panel;
+      if (!panel) {
+        ap.innerHTML = html + `<div class="queue-banner">Agent Assist is reading the conversation...</div>`;
+        return;
+      }
+
+      const srcTag = panel.source === 'live'
+        ? '<span class="src-tag src-live">Live</span>'
+        : '<span class="src-tag src-fallback">Offline fallback</span>';
+      const points = (panel.summary_points || []).map(p => `<li>${mdInline(escapeHtml(p))}</li>`).join('');
+      const facts = (panel.kb_facts || []).map(f => `<li>${mdInline(escapeHtml(f))}</li>`).join('');
+      const articles = (panel.kb_articles || []).map(a =>
+        `<div class="kb-article"><strong>Matched article:</strong> ${escapeHtml(a.title)}<br>${escapeHtml(a.snippet)}</div>`
+      ).join('');
+
+      html += `
+        <div class="widget">
+          <div class="widget-head"><span>📝 Conversation summary so far</span>${srcTag}</div>
+          <div class="widget-body md"><ul>${points}</ul></div>
+        </div>
+        <div class="widget">
+          <div class="widget-head"><span>📚 Knowledge base context for this question</span></div>
+          <div class="widget-body md">
+            <div class="kb-ask"><span>Customer is asking</span>${escapeHtml(panel.active_intent)}</div>
+            <div class="kb-source">${escapeHtml(panel.kb_section)}</div>
+            <ul>${facts}</ul>
+            ${articles}
+          </div>
+        </div>
+        <div class="widget">
+          <div class="widget-head"><span>💬 Suggested reply</span></div>
+          <div class="widget-body md">${renderMarkdown(panel.suggested_reply)}</div>
+          <div class="widget-foot"><button class="btn-insert" onclick="insertReply()">✨ Insert reply into composer</button></div>
+        </div>
+      `;
+      ap.innerHTML = html;
+    }
+
+    function insertReply() {
+      const reply = state.aa_panel && state.aa_panel.suggested_reply;
+      if (reply) {
+        const box = document.getElementById('agentInput');
+        box.value = reply;
+        box.focus();
+      }
+    }
+
+    async function sendReply() {
+      const box = document.getElementById('agentInput');
+      const text = box.value.trim();
+      if (!text) return;
+      const btn = document.getElementById('replyBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/agent/reply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        if (res.ok) {
+          box.value = '';
+          renderAll(await res.json());
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Specialist Reply';
+      }
+    }
+
+    async function completeToInsights() {
+      const btn = document.getElementById('resolveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Uploading to CX Insights...';
+      try {
+        const res = await fetch('/api/agent/complete', { method: 'POST' });
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Export error: ' + (err.detail || res.statusText));
+          btn.disabled = false;
+        } else {
+          renderAll(await res.json());
+        }
+      } finally {
+        btn.textContent = '✓ Resolve & Send to CX Insights';
+      }
+    }
+
+    async function refreshSummary() {
+      const res = await fetch('/api/agent/refresh_summary', { method: 'POST' });
+      if (res.ok) renderAll(await res.json());
+    }
+
+    setInterval(async () => {
+      try {
+        const res = await fetch('/api/handover/state');
+        if (res.ok) {
+          const latest = await res.json();
+          if (latest.updated_at !== state.updated_at) {
+            renderAll(latest);
+          }
+        }
+      } catch (_) {}
+    }, 1800);
+
+    renderAll(state);
+  </script>
+</body>
+</html>

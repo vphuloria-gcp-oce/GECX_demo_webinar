@@ -1,0 +1,14 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+deploy/
+docs/
+assets/
+ces_bundle/
+scripts/
+.local_state/
+*.md
+!data/plant_store_policies.md

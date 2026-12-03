@@ -1,0 +1,1061 @@
+[
+  {
+    "conversation_id": "conv-cold-01",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "seattle",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Calathea Orbifolia from order ORD-8801 just arrived in Seattle and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Calathea Orbifolia suffered cold-weather transit shock on its way to Seattle! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8801 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Calathea Orbifolia with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-02",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "chicago",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Calathea Medallion from order ORD-8805 just arrived in Chicago and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Calathea Medallion suffered cold-weather transit shock on its way to Chicago! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8805 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Calathea Medallion with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-03",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "boston",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Maranta Red Prayer Plant from order ORD-8812 just arrived in Boston and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Maranta Red Prayer Plant suffered cold-weather transit shock on its way to Boston! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8812 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Maranta Red Prayer Plant with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-04",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "minneapolis",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Alocasia Polly from order ORD-8819 just arrived in Minneapolis and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Alocasia Polly suffered cold-weather transit shock on its way to Minneapolis! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8819 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Alocasia Polly with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-05",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "denver",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Calathea Orbifolia from order ORD-8823 just arrived in Denver and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Calathea Orbifolia suffered cold-weather transit shock on its way to Denver! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8823 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Calathea Orbifolia with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-06",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "detroit",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Stromanthe Triostar from order ORD-8829 just arrived in Detroit and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Stromanthe Triostar suffered cold-weather transit shock on its way to Detroit! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8829 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Stromanthe Triostar with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-07",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "cold_damage",
+      "city": "toronto",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hello, my Calathea Rattlesnake (ORD-8831) arrived in Toronto with two slightly yellow outer leaves from the cold truck. It was a $38 nursery pot.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I'm sorry about the chilly transit to Toronto! Since your Calathea Rattlesnake is under our $50 self-service guarantee, I just processed a free insulated replacement shipment with a 72-hour heat pack\u2014no return needed!",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "That was effortless, thank you Cymbal Plant Store!",
+        "start_timestamp_usec": 25000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-08",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "portland",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Calathea Orbifolia from order ORD-8834 just arrived in Portland and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Calathea Orbifolia suffered cold-weather transit shock on its way to Portland! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8834 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Calathea Orbifolia with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-09",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "cold_damage",
+      "city": "buffalo",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hello, my Fern Crispy Wave (ORD-8838) arrived in Buffalo with two slightly yellow outer leaves from the cold truck. It was a $38 nursery pot.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I'm sorry about the chilly transit to Buffalo! Since your Fern Crispy Wave is under our $50 self-service guarantee, I just processed a free insulated replacement shipment with a 72-hour heat pack\u2014no return needed!",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "That was effortless, thank you Cymbal Plant Store!",
+        "start_timestamp_usec": 25000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-cold-10",
+    "story_segment": "Cold-Weather Transit Leaf Damage",
+    "agent_id": "cymbal-specialist-01",
+    "labels": {
+      "category": "cold_damage",
+      "city": "madison",
+      "outcome": "agent_resolved"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi, my Calathea Makoyana from order ORD-8840 just arrived in Madison and the outer leaves are brown and curling! I paid $68 with the white ceramic planter and I am really disappointed.",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "I am so sorry your Calathea Makoyana suffered cold-weather transit shock on its way to Madison! Because your order includes our Matte White Ceramic Planter, let me connect you directly with a Plant Care Specialist for a VIP replacement override.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Do I have to pack up and mail back this heavy ceramic pot just to get a healthy plant?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Not at all! I see your full chat and order ORD-8840 right here. Under our VIP Cold-Shock Arrival Guarantee, I have shipped a brand-new Calathea Makoyana with a 72-hour thermal heat pack at zero cost, you may keep the original white ceramic planter, and I added a $15 Plant Care Credit to your account.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh wow, thank you so much! Keeping the ceramic pot and adding a heat pack makes this super easy. I really appreciate the fast help!",
+        "start_timestamp_usec": 49000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "You are very welcome! Pro tip: trim just the crispy brown leaf margins on your first plant\u2014the healthy roots often sprout bonus leaves in a few weeks. Have a wonderful day!",
+        "start_timestamp_usec": 61000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-01",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a cat named Mochi who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Mochi. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Calathea Orbifolia or Parlor Palm.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Calathea Orbifolia. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Calathea Orbifolia thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Mochi! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-02",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a kitten named Luna who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Luna. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Cast Iron Plant or Spider Plant.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Cast Iron Plant. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Cast Iron Plant thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Luna! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-03",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a golden retriever named Biscuit who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Biscuit. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Money Tree or Parlor Palm.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Money Tree. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Money Tree thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Biscuit! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-04",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a two indoor cats named Nori and Tofu who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Nori and Tofu. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Calathea Rattlesnake or Boston Fern.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Calathea Rattlesnake. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Calathea Rattlesnake thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Nori and Tofu! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-05",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a curious puppy named Ollie who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Ollie. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Spider Plant or Cast Iron Plant.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Spider Plant. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Spider Plant thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Ollie! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-06",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a senior cat named Cleo who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Cleo. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Parlor Palm or Calathea Orbifolia.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Parlor Palm. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Parlor Palm thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Cleo! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-07",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a rescue cat named Pepper who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Pepper. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Money Tree or Spider Plant.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Money Tree. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Money Tree thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Pepper! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-08",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a dachshund named Bruno who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Bruno. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Cast Iron Plant or Calathea Medallion.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Cast Iron Plant. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Cast Iron Plant thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Bruno! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-pet-09",
+    "story_segment": "Pet-Safe Low-Light Consultations",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "pet_safe_consultation",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Hi! I want a lush indoor plant for my shaded living room, and I have a ragdoll cat named Waffles who loves chewing leaves. Is a Monstera or ZZ plant safe?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Great catch asking first! Both Monstera and ZZ Plants are toxic if chewed by Waffles. Based on your shaded living room and pet-safety profile, I recommend our 100% ASPCA non-toxic Calathea Orbifolia or Money Tree.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "I had no idea ZZ plants were toxic! Let's go with the Calathea Orbifolia. Is it hard to care for?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "The Calathea Orbifolia thrives in medium-to-low indirect light and just likes filtered water when the top inch of soil feels lightly damp\u2014completely safe for Waffles! Would you like it in our 6-inch Matte White Ceramic Planter?",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Yes please! Love that you remembered pet safety right away.",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-01",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Fiddle Leaf Fig from order ORD-9015: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Fiddle Leaf Fig, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-02",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Low-Light Office Trio from order ORD-9104: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Low-Light Office Trio, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-03",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Parlor Palm from order ORD-7410: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Parlor Palm, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-04",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Money Tree from order ORD-9120: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Money Tree, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-05",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Cast Iron Plant from order ORD-9144: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Cast Iron Plant, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv-care-06",
+    "story_segment": "Planter Drainage & Care",
+    "agent_id": "cymbal-ces-bot",
+    "labels": {
+      "category": "planter_care",
+      "outcome": "bot_contained"
+    },
+    "entries": [
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Quick question about my Spider Plant from order ORD-9158: does the 6-inch matte white ceramic planter have a drainage hole at the bottom?",
+        "start_timestamp_usec": 1000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "Yes! Every Cymbal 6-inch Matte White Ceramic Planter includes a bottom drainage hole fitted with a removable silicone plug. Take the plug out when watering over a sink, let excess water drain for 10 minutes, and pop the plug back in to protect your furniture.",
+        "start_timestamp_usec": 13000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Oh I see the little silicone plug underneath now! How often should I water during winter?",
+        "start_timestamp_usec": 25000000
+      },
+      {
+        "role": "AGENT",
+        "user_id": 2,
+        "text": "During winter indoor heating months, check the top 1 to 2 inches of coco-coir soil every 7\u201310 days before watering your Spider Plant, and keep it away from hot air vents.",
+        "start_timestamp_usec": 37000000
+      },
+      {
+        "role": "CUSTOMER",
+        "user_id": 1,
+        "text": "Super clear and helpful, thanks!",
+        "start_timestamp_usec": 49000000
+      }
+    ]
+  }
+]

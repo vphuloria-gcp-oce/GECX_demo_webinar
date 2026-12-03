@@ -1,0 +1,29 @@
+# Local configuration & secrets (NEVER commit live project IDs or credentials)
+deploy/config.env
+docs/*.live.md
+.env
+*.env.local
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local runtime state fallback
+.local_state/
+*.log
+
+# macOS / IDE metadata
+.DS_Store
+.idea/
+.vscode/
+
+# Explicitly track reusable demo data & CES bundle
+!data/*.json
+!data/*.md
+!data/*.jpg
+!data/*.png
+!ces_bundle/*.zip

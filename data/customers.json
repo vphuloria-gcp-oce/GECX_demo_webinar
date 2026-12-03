@@ -1,0 +1,63 @@
+{
+  "maya_lin": {
+    "customer_id": "maya_lin",
+    "name": "Maya Lin",
+    "email": "maya.lin@example.com",
+    "loyalty_tier": "Gold Member",
+    "member_since": "2023",
+    "home_environment": "Bright indirect living room light (North-East window), Seattle WA",
+    "pet_safety_note": "Has an indoor cat named Mochi — strictly recommend 100% ASPCA non-toxic, pet-safe plants only!",
+    "recent_orders": [
+      {
+        "order_id": "ORD-8842",
+        "item": "Calathea Orbifolia in 6-inch Matte White Ceramic Planter",
+        "price_usd": 68.00,
+        "delivered_days_ago": 2,
+        "status": "Delivered (Cold-Weather Route)"
+      },
+      {
+        "order_id": "ORD-7410",
+        "item": "Parlor Palm (Chamaedorea elegans)",
+        "price_usd": 34.00,
+        "delivered_days_ago": 64,
+        "status": "Delivered"
+      }
+    ]
+  },
+  "liam_patel": {
+    "customer_id": "liam_patel",
+    "name": "Liam Patel",
+    "email": "liam.patel@example.com",
+    "loyalty_tier": "Silver Member",
+    "member_since": "2025",
+    "home_environment": "Sunny south-facing apartment balcony, Austin TX",
+    "pet_safety_note": "No pets; travels 10 days/month for work — prefers drought-tolerant, low-maintenance plants.",
+    "recent_orders": [
+      {
+        "order_id": "ORD-9015",
+        "item": "Fiddle Leaf Fig (Standard 5ft)",
+        "price_usd": 85.00,
+        "delivered_days_ago": 9,
+        "status": "Delivered"
+      }
+    ]
+  },
+  "elena_rostova": {
+    "customer_id": "elena_rostova",
+    "name": "Elena Rostova",
+    "email": "elena.rostova@example.com",
+    "loyalty_tier": "Platinum Member",
+    "member_since": "2022",
+    "home_environment": "Interior corporate office suite with overhead LED lighting only, Chicago IL",
+    "pet_safety_note": "Office environment — prefers air-purifying, ultra-low-light tabletop plants.",
+    "recent_orders": [
+      {
+        "order_id": "ORD-9104",
+        "item": "Low-Light Office Starter Trio (ZZ Plant, Snake Plant, Cast Iron Plant)",
+        "price_usd": 120.00,
+        "delivered_days_ago": 5,
+        "status": "Delivered"
+      }
+    ]
+  }
+}

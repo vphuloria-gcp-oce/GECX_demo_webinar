@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cymbal Plant Store — Shop Indoor Botanicals</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4332'/%3E%3Cpath d='M48 16C30 16 18 28 18 46c18 0 30-12 30-30z' fill='%2374c69d'/%3E%3Cpath d='M18 46L38 26' stroke='%231b4332' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --forest: #1b4332;
+      --forest-mid: #2d6a4f;
+      --sage: #52b788;
+      --sage-light: #e8f3ec;
+      --accent-blue: #1a73e8;
+      --amber-bg: #fef7e0;
+      --amber-text: #b06000;
+      --border: #dde4dc;
+      --text: #1c221e;
+      --muted: #5c6760;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Top Storefront Navigation */
+    .navbar {
+      background: var(--forest);
+      color: #fff;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #40916c;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: #b7e4c7;
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13.5px;
+      color: #d8f3dc;
+    }
+    .nav-links span { cursor: default; opacity: 0.9; }
+    @media (max-width: 960px) { .nav-links { display: none; } }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .persona-select {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .persona-select option { color: #111; }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+    /* Shopping Website Main Content */
+    .store-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 24px 100px 24px;
+    }
+    .hero {
+      background: linear-gradient(125deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(27,67,50,0.12);
+    }
+    .hero h2 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 0 18px 0;
+      font-size: 15px;
+      color: #d8f3dc;
+      max-width: 560px;
+      line-height: 1.55;
+    }
+    .hero-cta {
+      background: #fff;
+      color: var(--forest);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .h-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      backdrop-filter: blur(4px);
+    }
+    .h-pill strong { display: block; font-size: 14px; margin-bottom: 2px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-head h3 { margin: 0; font-size: 19px; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(27,67,50,0.08);
+    }
+    .product-visual {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      position: relative;
+    }
+    .tag-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-safe { background: #d8f3dc; color: #1b4332; }
+    .tag-toxic { background: #fde8e8; color: #9b1c1c; }
+    .product-body {
+      padding: 14px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .product-title {
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .product-meta { font-size: 12.5px; color: var(--muted); line-height: 1.4; flex: 1; }
+    .product-btn {
+      margin-top: 8px;
+      background: #f2f6f3;
+      color: var(--forest);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .product-btn:hover { background: var(--sage-light); }
+
+    /* Floating Chat Launcher Button (when drawer minimized) */
+    .chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 40;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 26px rgba(27,67,50,0.32);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-launcher.visible { display: inline-flex; }
+
+    /* Backdrop when Expanded */
+    .chat-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 28, 22, 0.42);
+      backdrop-filter: blur(2px);
+      z-index: 45;
+    }
+    .chat-backdrop.visible { display: block; }
+
+    /* Side Popup Drawer -> Expandable Workspace */
+    .chat-shell {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 440px;
+      height: min(690px, calc(100vh - 88px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.2);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 0.22s ease, height 0.22s ease, right 0.22s ease, bottom 0.22s ease;
+    }
+    .chat-shell.minimized { display: none; }
+
+    /* Expanded Majority-of-Page Mode */
+    .chat-shell.expanded {
+      right: 4vw;
+      bottom: 4vh;
+      width: 92vw;
+      max-width: 1220px;
+      height: 86vh;
+    }
+
+    .shell-topbar {
+      background: var(--forest);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .shell-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .shell-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.24); }
+
+    .shell-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+    }
+    .chat-shell.expanded .shell-body {
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* Left Profile + Past Orders Sidebar (Visible when Expanded) */
+    .profile-pane {
+      display: none;
+      border-right: 1px solid var(--border);
+      background: #fafcfa;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .chat-shell.expanded .profile-pane {
+      display: block;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--forest-mid);
+      margin-bottom: 8px;
+    }
+    .prof-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .prof-header strong { font-size: 16px; }
+    .tier-badge {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .meta-row {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .pet-alert {
+      background: var(--sage-light);
+      border-left: 3px solid var(--forest-mid);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--forest);
+      margin-bottom: 18px;
+    }
+    .order-item {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+    .order-item strong { display: block; margin-bottom: 3px; }
+
+    /* Right Conversation Column */
+    .convo-pane {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+    }
+    .convo-subbar {
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8faf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--sage-light);
+      color: var(--forest);
+    }
+    .status-pill.escalated {
+      background: #e8f0fe;
+      color: var(--accent-blue);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      flex-shrink: 0;
+      max-width: 82%;
+      padding: 11px 15px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: normal;
+    }
+    .msg.CUSTOMER {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.BOT {
+      align-self: flex-start;
+      background: #f1f5f2;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .msg.HUMAN_AGENT {
+      align-self: flex-start;
+      background: #e8f0fe;
+      color: #174ea6;
+      border-bottom-left-radius: 4px;
+      border: 1px solid #c6dafc;
+    }
+    .msg.SYSTEM {
+      align-self: center;
+      max-width: 94%;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 9px;
+      padding: 8px 14px;
+    }
+    .sender-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tool-badge {
+      display: inline-block;
+      background: #d8f3dc;
+      color: #1b4332;
+      border: 1px solid #95d5b2;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-top: 7px;
+      margin-right: 5px;
+    }
+    .widget-card {
+      margin-top: 9px;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid #95d5b2;
+      border-left: 3px solid var(--forest);
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: normal;
+    }
+    .attached-img {
+      display: block;
+      max-width: 220px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+
+    /* Rendered Markdown inside chat bubbles */
+    .md { white-space: normal; }
+    .md p { margin: 0 0 8px; }
+    .md ul, .md ol { margin: 0 0 8px; padding-left: 18px; }
+    .md li { margin-bottom: 3px; }
+    .md > :last-child { margin-bottom: 0; }
+    .md .md-h { font-weight: 700; }
+    .md code { font-family: ui-monospace, monospace; font-size: 0.92em; background: rgba(0,0,0,0.07); padding: 1px 4px; border-radius: 4px; }
+    .md a { color: inherit; text-decoration: underline; }
+
+    /* Animated Loading Spinner Bubble */
+    .typing-bubble {
+      flex-shrink: 0;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f2;
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 13px;
+      border-bottom-left-radius: 4px;
+      font-size: 13px;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .spinner-ring {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #b7e4c7;
+      border-top-color: var(--forest);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .quick-chips {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border);
+      background: #fafcfa;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid #b7d3c2;
+      color: var(--forest);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .chip:hover { background: var(--sage-light); }
+    .chip.photo-chip {
+      background: #fff8eb;
+      border-color: #f0c36d;
+      color: #8a4b00;
+      font-weight: 600;
+    }
+    .chip.dynamic-chip {
+      background: #eef4ff;
+      border-color: #a8c7fa;
+      color: #174ea6;
+      font-weight: 600;
+    }
+
+    .chat-input-bar {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-bar input {
+      flex: 1;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+    }
+    .btn-send {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-send:disabled { opacity: 0.55; cursor: wait; }
+  </style>
+</head>
+<body>
+  <!-- Storefront Header -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          <span class="brand-title">Cymbal Plant Store</span>
+          <span class="brand-sub">Indoor Botanicals &amp; Ceramic Planters</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <span>Shop Indoor</span>
+        <span>Pet-Safe Collection</span>
+        <span>Ceramic Pots</span>
+        <span>Winter Shipping Care</span>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <label for="personaSelect" style="font-size:12px;color:#d8f3dc;">Signed in as:</label>
+      <select id="personaSelect" class="persona-select" onchange="switchPersona(this.value)">
+        {% for cid, p in customers.items() %}
+        <option value="{{ cid }}" {% if cid == initial_state.customer_id %}selected{% endif %}>
+          {{ p.name }} ({{ p.loyalty_tier }})
+        </option>
+        {% endfor %}
+      </select>
+      <button class="btn-ghost" onclick="resetDemo()">↻ Reset Chat</button>
+      {% if agent_desktop_url %}
+      <a class="btn-ghost" href="{{ agent_desktop_url }}" target="_blank" rel="noopener">Open Call Center App ↗</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Storefront Shopping Page -->
+  <div class="store-container">
+    <section class="hero">
+      <div>
+        <h2>Bring Living Calm Into Every Room</h2>
+        <p>Hand-potted houseplants in signature 6-inch Matte White Ceramic Planters—shipped nationwide with winter thermal protection and personalized botanical support.</p>
+        <button class="hero-cta" onclick="openAndExpandChat()">💬 Ask Our Personalized Plant Concierge</button>
+      </div>
+      <div class="hero-badges">
+        <div class="h-pill"><strong>🐾 ASPCA Verified</strong>Pet-safe filtering on file</div>
+        <div class="h-pill"><strong>❄️ Cold-Weather Guarantee</strong>72h insulated transit care</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h3>Popular Indoor Plants &amp; Planters</h3>
+      <span>Showing curated collection • Prices include 6" Matte White Ceramic Planter</span>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-visual" style="background:#e9f5ee;">🪴<span class="tag-pill tag-safe">🐾 Cat &amp; Dog Safe</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>Calathea Orbifolia</span><span>$68</span></div>
+          <div class="product-meta">Broad silver-green striped foliage. Thrives in bright-to-medium indirect light &amp; humidity.</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-visual" style="background:#eef4f0;">🌿<span class="tag-pill tag-safe">🐾 Cat &amp; Dog Safe</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>Cast Iron Plant</span><span>$46</span></div>
+          <div class="product-meta">Practically indestructible low-light favorite. 100% ASPCA non-toxic for curious pets.</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-visual" style="background:#f1f7ed;">🌴<span class="tag-pill tag-safe">🐾 Cat &amp; Dog Safe</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>Parlor Palm</span><span>$34</span></div>
+          <div class="product-meta">Lush compact feathery fronds ideal for shaded living room corners and tabletops.</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-visual" style="background:#edf6f2;">🌳<span class="tag-pill tag-safe">🐾 Cat &amp; Dog Safe</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>Braided Money Tree</span><span>$54</span></div>
+          <div class="product-meta">Sculptural braided trunk statement plant; adaptable to medium indoor light.</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-visual" style="background:#f8f4f4;">🍃<span class="tag-pill tag-toxic">⚠️ Toxic to Pets</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>Monstera Deliciosa</span><span>$62</span></div>
+          <div class="product-meta">Iconic split tropical leaves for bright rooms. Contains calcium oxalates (keep away from cats).</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-visual" style="background:#f7f5f0;">🌱<span class="tag-pill tag-toxic">⚠️ Toxic to Pets</span></div>
+        <div class="product-body">
+          <div class="product-title"><span>ZZ Raven Plant</span><span>$48</span></div>
+          <div class="product-meta">Ultra-drought-tolerant architectural stems for offices without pets.</div>
+          <button class="product-btn" onclick="openChatPopup()">Ask Concierge About This Plant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Launcher Pill -->
+  <button id="chatLauncher" class="chat-launcher" onclick="openChatPopup()">
+    <span>🌿 Chat with Botanical Concierge</span>
+  </button>
+
+  <!-- Backdrop for Expanded View -->
+  <div id="chatBackdrop" class="chat-backdrop" onclick="toggleExpand(false)"></div>
+
+  <!-- Side Popup Chat Drawer (Expandable into Majority of Page) -->
+  <section id="chatShell" class="chat-shell" aria-label="Cymbal Botanical Concierge Chat">
+    <div class="shell-topbar">
+      <div class="shell-title">
+        <span>🌿 Cymbal Botanical Concierge</span>
+      </div>
+      <div class="shell-actions">
+        <button id="expandBtn" class="icon-btn" onclick="toggleExpand()" title="Expand or dock chat window">⤢ Expand</button>
+        <button class="icon-btn" onclick="minimizeChat()" title="Minimize to corner">─</button>
+      </div>
+    </div>
+
+    <div class="shell-body">
+      <!-- Left Column (Shown in Expanded Mode: Customer Profile + Past Orders ONLY) -->
+      <aside class="profile-pane">
+        <div class="eyebrow">Logged-In Customer Profile</div>
+        <div class="prof-header">
+          <strong id="profName"></strong>
+          <span class="tier-badge" id="profTier"></span>
+        </div>
+        <div class="meta-row" id="profEnv"></div>
+        <div class="pet-alert" id="profPet"></div>
+
+        <div class="eyebrow">Past Orders on File</div>
+        <div id="profOrders"></div>
+      </aside>
+
+      <!-- Right Column: Live Chat Stream -->
+      <div class="convo-pane">
+        <div class="convo-subbar">
+          <span style="color:var(--muted);">Active Shopper: <strong id="activeShopperLabel" style="color:var(--text);"></strong></span>
+          <div id="statusPill" class="status-pill">
+            <span class="dot"></span>
+            <span id="statusText">CX Agent Studio</span>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="quickChips" class="quick-chips"></div>
+
+        <form class="chat-input-bar" onsubmit="handleSubmit(event)">
+          <input id="chatInput" type="text" placeholder="Ask about plants, care, or your orders..." autocomplete="off" />
+          <button id="sendBtn" class="btn-send" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const CUSTOMERS = {{ customers | tojson }};
+    let currentState = {{ initial_state | tojson }};
+    let isLoading = false;
+    let isExpanded = false;
+    let pollTimer = null;
+
+    function openChatPopup() {
+      document.getElementById('chatShell').classList.remove('minimized');
+      document.getElementById('chatLauncher').classList.remove('visible');
+    }
+
+    function openAndExpandChat() {
+      openChatPopup();
+      toggleExpand(true);
+    }
+
+    function minimizeChat() {
+      toggleExpand(false);
+      document.getElementById('chatShell').classList.add('minimized');
+      document.getElementById('chatLauncher').classList.add('visible');
+    }
+
+    function toggleExpand(forceState) {
+      isExpanded = typeof forceState === 'boolean' ? forceState : !isExpanded;
+      const shell = document.getElementById('chatShell');
+      const backdrop = document.getElementById('chatBackdrop');
+      const btn = document.getElementById('expandBtn');
+      shell.classList.toggle('expanded', isExpanded);
+      backdrop.classList.toggle('visible', isExpanded);
+      btn.textContent = isExpanded ? '⤡ Dock to Side' : '⤢ Expand';
+    }
+
+    function renderProfile(cid) {
+      const p = CUSTOMERS[cid] || Object.values(CUSTOMERS)[0];
+      document.getElementById('profName').textContent = p.name;
+      document.getElementById('activeShopperLabel').textContent = p.name;
+      document.getElementById('profTier').textContent = p.loyalty_tier;
+      document.getElementById('profEnv').textContent = '🏠 ' + p.home_environment;
+      document.getElementById('profPet').textContent = '🐾 ' + p.pet_safety_note;
+      document.getElementById('profOrders').innerHTML = p.recent_orders.map(o => `
+        <div class="order-item">
+          <strong>#${escapeHtml(o.order_id)} — ${escapeHtml(o.item)}</strong>
+          <span style="color:var(--muted);">$${Number(o.price_usd).toFixed(2)} • ${escapeHtml(o.status)} (${o.delivered_days_ago}d ago)</span>
+        </div>
+      `).join('');
+    }
+
+    function renderChips(status) {
+      const chipsEl = document.getElementById('quickChips');
+      if (status === 'ESCALATED') {
+        // Second follow-up appears once the heat pack / swap question has been asked.
+        const askedHeatPack = (currentState.messages || []).some(m => m.sender === 'CUSTOMER' && /heat pack/i.test(m.text || ''));
+        chipsEl.innerHTML = askedHeatPack ? `
+          <button class="chip dynamic-chip" onclick="sendQuick('Going with the Cast Iron Plant swap. Could you ship it to my office instead, or hold it until this cold snap passes?', false)">
+            💬 Follow-Up 2 for Specialist: Take the Cast Iron swap. Ship to my office, or hold until it warms up?
+          </button>
+        ` : `
+          <button class="chip dynamic-chip" onclick="sendQuick('Quick follow-up: is the 72-hour thermal heat pack safe if my cat Mochi sniffs the box, or could I swap the replacement for a Cast Iron Plant instead?', false)">
+            💬 Follow-Up for Specialist: Is the 72h heat pack safe for Mochi, or can I swap for a Cast Iron Plant?
+          </button>
+        `;
+      } else {
+        chipsEl.innerHTML = `
+          <button class="chip" onclick="sendQuick('Hi! Can you recommend a low-light plant for my living room, and also check on my most recent order?', false)">
+            1️⃣ Personalized Plant Recommendation + Order Check
+          </button>
+          <button class="chip photo-chip" onclick="sendQuick('Here is a photo of my Calathea from that order—the leaves arrived brown and curled from the cold! Can I get a free replacement AND keep the white ceramic planter pot without mailing it back?', true)">
+            📎 2️⃣ Attach Damaged Leaf Photo + Request Escalation / Replacement
+          </button>
+        `;
+      }
+    }
+
+    function renderState(state) {
+      currentState = state;
+      renderProfile(state.customer_id);
+      document.getElementById('personaSelect').value = state.customer_id;
+
+      const pill = document.getElementById('statusPill');
+      const statusText = document.getElementById('statusText');
+      if (state.status === 'ESCALATED') {
+        pill.classList.add('escalated');
+        statusText.textContent = 'Live Specialist Connected';
+        startPolling();
+      } else if (state.status === 'RESOLVED') {
+        pill.classList.add('escalated');
+        statusText.textContent = 'Resolved -> CX Insights';
+        stopPolling();
+      } else {
+        pill.classList.remove('escalated');
+        statusText.textContent = 'CX Agent Studio';
+        stopPolling();
+      }
+
+      renderChips(state.status);
+
+      const container = document.getElementById('chatMessages');
+      let html = '';
+      if (!state.messages || state.messages.length === 0) {
+        html = `
+          <div class="msg BOT">
+            <div class="sender-tag">🤖 CymAI — AI Assistant</div>
+            Hi there! This is CymAI, your AI assistant. Ask me for personalized plant recommendations or help with an order—or click <strong>⤢ Expand</strong> above for the full view.
+          </div>`;
+      } else {
+        html = state.messages.map(m => {
+          if (m.sender === 'SYSTEM') {
+            return `<div class="msg SYSTEM">${escapeHtml(m.text)}</div>`;
+          }
+          const label = m.sender === 'CUSTOMER'
+            ? '👤 You (' + (CUSTOMERS[state.customer_id]?.name || 'Shopper') + ')'
+            : (m.sender === 'HUMAN_AGENT'
+              ? '👨‍💼 John Doe — Cymbal Customer Care (Human Specialist)'
+              : '🤖 CymAI — AI Assistant');
+          const imgHtml = m.has_image
+            ? `<img class="attached-img" src="/assets/damaged_calathea_leaf.jpg" alt="Attached damaged Calathea leaf" />`
+            : '';
+          const toolsHtml = (m.tool_calls || []).map(t => `<span class="tool-badge">⚙ ${escapeHtml(t)}()</span>`).join('');
+          let widgetHtml = '';
+          if (m.widget && typeof m.widget === 'object') {
+            const p = m.widget.payload || m.widget;
+            const oid = p.order_id || p.orderId || '';
+            const iname = p.item_name || p.itemName || p.title || '';
+            const ostatus = p.status || '';
+            if (oid || iname) {
+              widgetHtml = `<div class="widget-card"><strong>📦 Order Summary Widget</strong><br/>${oid ? '#' + escapeHtml(String(oid)) + ' — ' : ''}${escapeHtml(String(iname))} ${ostatus ? '(' + escapeHtml(String(ostatus)) + ')' : ''}</div>`;
+            }
+          }
+          return `
+            <div class="msg ${m.sender}">
+              <div class="sender-tag">${escapeHtml(label)}</div>
+              ${imgHtml}<div class="md">${renderMarkdown(m.text)}</div>
+              ${widgetHtml}
+              ${toolsHtml ? `<div>${toolsHtml}</div>` : ''}
+            </div>`;
+        }).join('');
+      }
+
+      if (isLoading) {
+        const who = state.status === 'ESCALATED'
+          ? 'Sending to live specialist & updating Agent Assist...'
+          : 'Botanical Concierge is thinking...';
+        html += `
+          <div class="typing-bubble" role="status" aria-live="polite">
+            <span class="spinner-ring"></span>
+            <span>${who}</span>
+          </div>`;
+      }
+
+      container.innerHTML = html;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    // Minimal Markdown renderer. Input is HTML-escaped first, so only the tags below can be produced.
+    function mdInline(escaped) {
+      return escaped
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*(?!\*)/g, '$1<em>$2</em>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+
+    function renderMarkdown(text) {
+      const lines = escapeHtml(text || '').split(/\r?\n/);
+      let html = '';
+      let list = null;
+      let para = [];
+      const flushPara = () => { if (para.length) { html += '<p>' + para.join('<br>') + '</p>'; para = []; } };
+      const closeList = () => { if (list) { html += '</' + list + '>'; list = null; } };
+      const openList = (tag) => { flushPara(); if (list !== tag) { closeList(); html += '<' + tag + '>'; list = tag; } };
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        let m;
+        if (!line) { flushPara(); closeList(); continue; }
+        if ((m = line.match(/^#+\s+(.*)$/))) { flushPara(); closeList(); html += '<p class="md-h">' + mdInline(m[1]) + '</p>'; continue; }
+        if ((m = line.match(/^[-*•]\s+(.*)$/))) { openList('ul'); html += '<li>' + mdInline(m[1]) + '</li>'; continue; }
+        if ((m = line.match(/^\d+[.)]\s+(.*)$/))) { openList('ol'); html += '<li>' + mdInline(m[1]) + '</li>'; continue; }
+        closeList();
+        para.push(mdInline(line));
+      }
+      flushPara();
+      closeList();
+      return html;
+    }
+
+    async function sendMessage(text, attachPhoto) {
+      if ((!text.trim() && !attachPhoto) || isLoading) return;
+      const btn = document.getElementById('sendBtn');
+      const input = document.getElementById('chatInput');
+      isLoading = true;
+      btn.disabled = true;
+      input.value = '';
+
+      currentState.messages = currentState.messages || [];
+      currentState.messages.push({
+        sender: 'CUSTOMER',
+        text: text,
+        has_image: attachPhoto,
+        tool_calls: []
+      });
+      renderState(currentState);
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: text,
+            customer_id: document.getElementById('personaSelect').value,
+            attach_leaf_photo: attachPhoto
+          })
+        });
+        isLoading = false;
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Chat error: ' + (err.detail || res.statusText));
+          renderState(currentState);
+        } else {
+          renderState(await res.json());
+        }
+      } catch (e) {
+        isLoading = false;
+        renderState(currentState);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      sendMessage(document.getElementById('chatInput').value, false);
+    }
+
+    function sendQuick(text, attachPhoto) {
+      sendMessage(text, attachPhoto);
+    }
+
+    async function switchPersona(cid) {
+      const res = await fetch('/api/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_id: cid })
+      });
+      renderState(await res.json());
+    }
+
+    async function resetDemo() {
+      await switchPersona(document.getElementById('personaSelect').value);
+    }
+
+    function startPolling() {
+      if (pollTimer) return;
+      pollTimer = setInterval(async () => {
+        if (isLoading) return;
+        try {
+          const res = await fetch('/api/state');
+          if (res.ok) {
+            const latest = await res.json();
+            if (latest.updated_at !== currentState.updated_at) {
+              renderState(latest);
+            }
+          }
+        } catch (_) {}
+      }, 1800);
+    }
+
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    renderState(currentState);
+  </script>
+</body>
+</html>
